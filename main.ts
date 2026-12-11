@@ -1,4 +1,6 @@
 // The one-line excuse after 'it works on my machine'.
+// Each clause is a real prod gap: undocumented env vars, admin
+// rights, and a click pattern nobody else would ever reproduce.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const line =
