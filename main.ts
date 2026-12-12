@@ -1,33 +1,14 @@
-// Contest brief: finish the classic developer excuse "it works on
-// my machine" with the most honest possible explanation, in at most
-// 200 characters.
-// Winning-pattern rules applied here:
-//   - Specific scene plus numbers: 17 undocumented env vars is a
-//     believable, damning count — not "some config", but seventeen.
-//   - Escalating real-life detail: missing env vars, then admin
-//     rights, then a superstitious click ritual; each clause is a
-//     genuine reason prod behaves differently from a laptop.
-//   - Ending twist: the last gap is not technical at all, it is the
-//     author's habit of clicking exactly once, which no user or QA
-//     tester would ever reproduce.
-//   - Near-full length: three clauses fill the budget and create a
-//     rule-of-three rhythm that carries the punchline.
-// Rejected directions:
-//   - "Prod is haunted" style supernatural jokes lost because they
-//     dodge the confession the brief is asking for.
-//   - Listing only technical causes (node version, timezone, locale)
-//     was accurate but flat; it read like a postmortem, not a joke.
-//   - Blaming QA or the deploy pipeline made the speaker defensive,
-//     while self-incrimination is funnier and more relatable.
-// Why this line won: it admits, in order, that the machine was never
-// special — the environment was undocumented, the permissions were
-// excessive, and the test procedure was a ritual. Anyone who has
-// shipped code recognises all three sins immediately.
+// Iteration v2, fresh angle: instead of listing why prod differs,
+// the speaker literally ships the machine. Numbers (14 kg, 6 days),
+// a quoted IT verdict, and a closing warning as the twist.
+// Parent review: taking the excuse literally is the fresh angle;
+// 6 days of uptime makes the absurd deployment annoyingly right.
 import { mkdirSync, writeFileSync } from "node:fs";
 
+const LIMIT = 200;
+
 const line =
-  "It works on my machine; prod just lacks my 17 undocumented env vars, my admin rights, and my habit of clicking the button exactly once.";
-// Guard: this contest caps the excuse at 200 characters.
+  "It works on my machine, so I shipped my machine: IT calls the 14 kg laptop zip-tied in the server rack 'not a deployment strategy,' yet prod has been up 6 days. Do not unplug or update it.";
 if (line.length > 200) throw new Error("entry too long: " + line.length);
 
 mkdirSync("/output", { recursive: true });
