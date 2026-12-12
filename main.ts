@@ -11,6 +11,8 @@ const line =
   "It works on my machine, so I shipped my machine: IT calls the 14 kg laptop zip-tied in the server rack 'not a deployment strategy,' yet prod has been up 6 days. Do not unplug or update it.";
 if (line.length > 200) throw new Error("entry too long: " + line.length);
 
+// The warning at the end doubles as an operations runbook:
+// nobody may unplug or update the machine that is production now.
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line + "\n", "utf8");
 console.log(line.length, line);
